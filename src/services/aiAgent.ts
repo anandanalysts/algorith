@@ -16,19 +16,31 @@ export * from './aiAgent/aiAgentService';
 import { ChatMessage } from './aiAgent/types';
 import { ResponseFactory } from './aiAgent/responseFactory';
 
+export interface PromptCategoryCard {
+  category: string;
+  prompt: string;
+}
+
+export const V2_CONTEXTUAL_PROMPT_CARDS: PromptCategoryCard[] = [
+  { category: 'BUILD', prompt: 'Help me plan a software product.' },
+  { category: 'AUTOMATE', prompt: 'How can I automate a repetitive business process?' },
+  { category: 'AI', prompt: 'Where could AI help my business?' },
+  { category: 'DATA', prompt: 'How can I turn business data into useful insights?' },
+  { category: 'ALGorith', prompt: 'What does ALGorith Technologies build?' }
+];
+
 export const V2_SUGGESTED_PROMPTS: string[] = [
-  'What does ALGorith build?',
-  'Tell me about ALGorith AI',
-  'Tell me about ALGorith CRM',
-  'Tell me about AI and automation solutions',
-  'How does the technology stack work?',
-  'How do I start a project?'
+  'Automate my business',
+  'Build a CRM',
+  'Use AI in my company',
+  'Analyze my data',
+  'What does ALGorith Technologies build?'
 ];
 
 export const V2_INITIAL_AGENT_MESSAGE: ChatMessage = {
   id: 'msg-welcome-v2',
   sender: 'agent',
-  text: "Hi, I'm ALGorith AI Agent.\n\nWhat are you trying to build, automate or improve?",
+  text: "Hi. I'm ALGorith AI Agent.\n\nWhat are you trying to build, automate or improve?",
   timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
   responsePayload: ResponseFactory.createCompanyResponse()
 };

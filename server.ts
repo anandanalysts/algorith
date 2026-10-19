@@ -10,9 +10,35 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+
+function getPortAndHost() {
+  let port = 3000;
+  let host = '0.0.0.0';
+
+  const portIndex = process.argv.indexOf('--port');
+  if (portIndex !== -1 && process.argv[portIndex + 1]) {
+    const parsed = Number(process.argv[portIndex + 1]);
+    if (!isNaN(parsed) && parsed > 0) port = parsed;
+  } else if (process.env.PORT) {
+    const parsed = Number(process.env.PORT);
+    if (!isNaN(parsed) && parsed > 0) port = parsed;
+  }
+
+  const hostIndex = process.argv.indexOf('--host');
+  if (hostIndex !== -1 && process.argv[hostIndex + 1]) {
+    host = process.argv[hostIndex + 1];
+  }
+
+  return { port, host };
+}
+
+const { port: PORT, host: HOST } = getPortAndHost();
 
 app.use(express.json({ limit: '1mb' }));
+
+// Healthcheck endpoints for container uptime and orchestration
+app.get('/health', (_req, res) => res.status(200).send('OK'));
+app.get('/api/health', (_req, res) => res.status(200).json({ status: 'ok', uptime: process.uptime() }));
 
 // Simple in-memory server-side IP rate limiter
 const ipRequests = new Map<string, { count: number; resetTime: number }>();
@@ -150,24 +176,44 @@ app.post('/api/ai-agent', rateLimitMiddleware, async (req, res) => {
 
 // Mount Vite or static server
 async function startServer() {
-  if (process.env.NODE_ENV !== 'production') {
-    const { createServer } = await import('vite');
-    const vite = await createServer({
-      server: { middlewareMode: true, hmr: process.env.DISABLE_HMR !== 'true' },
-      appType: 'spa'
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distPath = path.join(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
-  }
+  try {
+    if (process.env.NODE_ENV !== 'production') {
+      const { createServer } = await import('vite');
+      const vite = await createServer({
+        server: { middlewareMode: true, hmr: process.env.DISABLE_HMR !== 'true' },
+        appType: 'spa'
+      });
+      app.use(vite.middlewares);
+    } else {
+      const distPath = path.join(__dirname, 'dist');
+      app.use(express.static(distPath));
+      app.get('*', (_req, res) => {
+        res.sendFile(path.join(distPath, 'index.html'));
+      });
+    }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[ALGorith Platform Server] Running on http://0.0.0.0:${PORT}`);
-  });
+    const server = app.listen(PORT, HOST, () => {
+      console.log(`[ALGorith Platform Server] Running on http://${HOST}:${PORT}`);
+    });
+
+    server.on('error', (err: NodeJS.ErrnoException) => {
+      if (err.code === 'EADDRINUSE') {
+        console.error(`[Server Error] Port ${PORT} is already in use.`);
+      } else {
+        console.error('[Server Error]', err);
+      }
+    });
+
+    process.on('SIGTERM', () => {
+      server.close(() => process.exit(0));
+    });
+    process.on('SIGINT', () => {
+      server.close(() => process.exit(0));
+    });
+  } catch (error) {
+    console.error('[Server Boot Error]:', error);
+    process.exit(1);
+  }
 }
 
 startServer();

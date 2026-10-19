@@ -107,27 +107,57 @@ export class FallbackProvider implements AIProvider {
       };
     }
 
-    // 3. SOLUTIONS & AUTOMATION CATEGORY
+    // 3. SOLUTIONS, SERVICES & AUTOMATION CATEGORY
     if (
       query.includes('automate') ||
       query.includes('automation') ||
       query.includes('solution') ||
+      query.includes('service') ||
+      query.includes('services') ||
+      query.includes('booking') ||
+      query.includes('appointment') ||
+      query.includes('payment') ||
+      query.includes('business systems') ||
       query.includes('workflow') ||
       query.includes('manual') ||
       query.includes('transformation')
     ) {
+      if (
+        query.includes('business systems') ||
+        query.includes('booking') ||
+        query.includes('appointment') ||
+        query.includes('payment') ||
+        query.includes('portal')
+      ) {
+        return {
+          message: `**Business Systems** is our core service category for commercial operations and client workflows:\n\n• **Online booking and appointment systems**: Interactive scheduling calendars, automated confirmations, and calendar sync.\n• **Payment gateway integration**: Seamless checkout flows, recurring subscriptions, Stripe, Razorpay, and UPI.\n• **Lead forms & CRM integrations**: Interactive lead capture with two-way CRM sync (HubSpot, Zoho, Salesforce).\n• **Customer portals & workflow systems**: Authenticated client dashboards and custom business workflow engines.`,
+          category: 'SOLUTIONS',
+          provider: 'fallback',
+          isFallback: true,
+          confidence: 0.98,
+          suggestedFollowUps: [
+            'Explore All Services',
+            'View Featured Packages',
+            'Start a Project'
+          ],
+          actionLink: { label: 'Explore Business Systems', view: 'services' },
+          requestId: request.requestId,
+          latencyMs: Date.now() - startTime
+        };
+      }
+
       return {
-        message: `ALGorith provides four primary technology solution areas:\n\n• **AI & Automation**: Intelligent agents and automated workflow pipelines.\n• **Software & Business Systems**: Custom web platforms, SaaS, CRM, and ERP.\n• **Data & Analytics**: Centralized data lakehouses and executive dashboards.\n• **Digital Transformation**: Modernizing legacy systems into scalable cloud infrastructure.`,
+        message: `ALGorith delivers five core service categories:\n\n• **Website Development**: High-performance React & TypeScript websites.\n• **Digital Infrastructure**: Cloud hosting, DNS, security, SSL, and zero-loss backups.\n• **Software & Integrations**: API gateways, database architecture, and MCP bridges.\n• **AI & Automation**: Autonomous AI agents, website chatbots, and event pipelines.\n• **Business Systems**: Online booking systems, payment gateways, CRM sync, and client portals.`,
         category: 'SOLUTIONS',
         provider: 'fallback',
         isFallback: true,
         confidence: 0.95,
         suggestedFollowUps: [
+          'Tell me about Business Systems',
           'How can I automate my business?',
-          'View Technology Stack',
           'Start a Project'
         ],
-        actionLink: { label: 'Explore Solutions', view: 'solutions' },
+        actionLink: { label: 'Explore Services', view: 'services' },
         requestId: request.requestId,
         latencyMs: Date.now() - startTime
       };

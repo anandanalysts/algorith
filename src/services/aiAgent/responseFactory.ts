@@ -50,34 +50,34 @@ export class ResponseFactory {
   }
 
   /**
-   * 3. PRODUCT OVERVIEW RESPONSE
+   * 3. PRODUCT / PACKAGE OVERVIEW RESPONSE
    */
   public static createProductOverviewResponse(requestId?: string): AIResponse {
     return {
       id: "fallback-product-001",
       mode: "fallback",
       category: "product",
-      message: "ALGorith's product ecosystem includes AI, CRM, ERP and analytics-focused technology products. Product details can be explored on the Products page.",
+      message: "ALGorith's service packages include Web Foundation, Cloud Infrastructure, Software Integrations, Autonomous AI, and Business Automation. Package details can be explored on the Packages page.",
       confidence: "high",
       source: {
         type: "verified_company_data",
-        label: "ALGorith Products"
+        label: "ALGorith Packages"
       },
       suggestions: [
         {
-          label: "Tell me about ALGorith AI",
-          prompt: "Tell me about ALGorith AI."
+          label: "Web Foundation Package",
+          prompt: "Tell me about the Web Foundation Package."
         },
         {
-          label: "Show business products",
-          prompt: "Show me ALGorith business products."
+          label: "Show all packages",
+          prompt: "Show me ALGorith service packages."
         }
       ],
       actions: [
         {
-          label: "View Products",
+          label: "View Packages",
           type: "navigate",
-          target: "/products"
+          target: "/packages"
         }
       ],
       metadata: {
@@ -88,7 +88,7 @@ export class ResponseFactory {
   }
 
   /**
-   * 4. SPECIFIC PRODUCT RESPONSE
+   * 4. SPECIFIC PRODUCT / PACKAGE RESPONSE
    */
   public static createSpecificProductResponse(productId: string, requestId?: string): AIResponse {
     const product = VERIFIED_PRODUCTS_DATA.find((p) => p.id === productId);
@@ -110,15 +110,15 @@ export class ResponseFactory {
             prompt: "What can AI agents do?"
           },
           {
-            label: "Explore solutions",
-            prompt: "Show me AI and automation solutions."
+            label: "Explore services",
+            prompt: "Show me AI and automation services."
           }
         ],
         actions: [
           {
-            label: "View Products",
+            label: "View Packages",
             type: "navigate",
-            target: "/products"
+            target: "/packages"
           }
         ],
         metadata: {
@@ -144,15 +144,15 @@ export class ResponseFactory {
           prompt: `What are the capabilities of ${product.name}?`
         },
         {
-          label: "Explore products",
-          prompt: "Show me ALGorith products."
+          label: "Explore packages",
+          prompt: "Show me ALGorith packages."
         }
       ],
       actions: [
         {
-          label: "View Products",
+          label: "View Packages",
           type: "navigate",
-          target: "/products"
+          target: "/packages"
         }
       ],
       metadata: {
@@ -163,38 +163,38 @@ export class ResponseFactory {
   }
 
   /**
-   * 5. SOLUTION RESPONSE
+   * 5. SERVICE RESPONSE
    */
   public static createSolutionResponse(requestId?: string): AIResponse {
     return {
       id: "fallback-solution-001",
       mode: "fallback",
       category: "solution",
-      message: "ALGorith works across four broad solution areas: AI and automation, software and business systems, data and analytics, and digital transformation.",
+      message: "ALGorith provides five core services: Website Development, Digital Infrastructure, Software Integrations, AI Solutions, and Business Automation.",
       confidence: "high",
       source: {
         type: "verified_company_data",
-        label: "ALGorith Solutions"
+        label: "ALGorith Services"
       },
       suggestions: [
         {
-          label: "AI & automation",
-          prompt: "Tell me about AI and automation solutions."
+          label: "Website Development",
+          prompt: "Tell me about Website Development."
         },
         {
-          label: "Software",
-          prompt: "Tell me about software and business systems."
+          label: "Software Integrations",
+          prompt: "Tell me about Software Integrations."
         },
         {
-          label: "Data",
-          prompt: "Tell me about data and analytics."
+          label: "AI & Automation",
+          prompt: "Tell me about AI Solutions and Automation."
         }
       ],
       actions: [
         {
-          label: "Explore Solutions",
+          label: "Explore Services",
           type: "navigate",
-          target: "/solutions"
+          target: "/services"
         }
       ],
       metadata: {
@@ -289,12 +289,12 @@ export class ResponseFactory {
       },
       suggestions: [
         {
-          label: "Explore Products",
-          prompt: "Show me ALGorith products."
+          label: "Explore Packages",
+          prompt: "Show me ALGorith packages."
         },
         {
-          label: "Explore Solutions",
-          prompt: "Show me ALGorith solutions."
+          label: "Explore Services",
+          prompt: "Show me ALGorith services."
         },
         {
           label: "Contact ALGorith",
@@ -303,14 +303,14 @@ export class ResponseFactory {
       ],
       actions: [
         {
-          label: "Products",
+          label: "Packages",
           type: "navigate",
-          target: "/products"
+          target: "/packages"
         },
         {
-          label: "Solutions",
+          label: "Services",
           type: "navigate",
-          target: "/solutions"
+          target: "/services"
         },
         {
           label: "Contact",

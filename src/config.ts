@@ -2,6 +2,7 @@ export interface CompanyConfig {
   name: string;
   legalName: string;
   slogan: string;
+  philosophy: string;
   positioning: string;
   core: string;
   domain: string;
@@ -20,12 +21,13 @@ export interface CompanyConfig {
 
 export const COMPANY: CompanyConfig = {
   name: "ALGorith Technologies",
-  legalName: "ALGorith Technologies Inc.",
-  slogan: "Think. Build. Automate. Grow.",
-  positioning: "An AI-Native Technology & Business Solutions Company",
-  core: "AI • Software • Data • Automation • Business Systems • Digital Transformation",
-  domain: "algorith.in",
-  url: "https://algorith.in",
+  legalName: "ALGorith Technologies",
+  slogan: "Build Smarter. Go Digital. Scale Better.",
+  philosophy: "THINK. BUILD. AUTOMATE. GROW.",
+  positioning: "We design and develop websites, connect digital systems, and implement intelligent solutions that help businesses work better.",
+  core: "Website Development • Digital Infrastructure • Software Integrations • AI Solutions • Business Automation",
+  domain: "www.algorith.in",
+  url: "https://www.algorith.in",
   email: "contact@algorith.in",
   phone: "+91 9899877478",
   phoneRaw: "+919899877478",

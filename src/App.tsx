@@ -4,36 +4,32 @@ import {
   Menu,
   X,
   ArrowRight,
-  Sparkles,
-  PhoneCall,
-  Activity,
-  Github,
-  Linkedin,
-  Twitter,
-  Instagram,
+  ShieldCheck,
+  Lock,
   Mail,
   Phone,
-  Globe,
-  Layers,
-  ChevronRight,
-  Bot
+  Globe
 } from 'lucide-react';
 
 import { COMPANY, trackEvent } from './config';
 import { PageView, MAIN_NAV_ITEMS } from './types/navigation';
 import { AlgorithBrandLockup } from './components/Logo';
+import { ThemeToggle } from './components/common/ThemeToggle';
 
-// 6 Core Primary Views
+// 6 Core Pages as specified in the Master Prompt Architecture
 import { HomeLandingView } from './components/views/HomeLandingView';
-import { ProductsView } from './components/views/ProductsView';
-import { SolutionsView } from './components/views/SolutionsView';
-import { TechnologyView } from './components/views/TechnologyView';
+import { ServicesView } from './components/views/ServicesView';
+import { PackagesView } from './components/views/PackagesView';
 import { AboutView } from './components/views/AboutView';
 import { ContactView } from './components/views/ContactView';
+import { LegalView } from './components/views/LegalView';
+import { TechnologyView } from './components/views/TechnologyView';
 
 export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [selectedService, setSelectedService] = useState<string | undefined>();
+  const [selectedPackage, setSelectedPackage] = useState<string | undefined>();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,30 +42,32 @@ export function App() {
   const parseHashToView = (hash: string): PageView => {
     const clean = hash.replace(/^#\/?/, '').toLowerCase().split('?')[0];
     switch (clean) {
-      case 'products':
-      case 'tools':
-      case 'ecosystem':
-        return 'products';
-      case 'solutions':
       case 'services':
+      case 'solutions':
       case 'consulting':
-      case 'industries':
-        return 'solutions';
-      case 'technology':
-      case 'tech':
-      case 'stack':
-      case 'architecture':
-        return 'technology';
+      case 'offerings':
+        return 'services';
+      case 'packages':
+      case 'products':
+      case 'pricing':
+      case 'plans':
+        return 'packages';
       case 'about':
-      case 'vision':
-      case 'mission':
       case 'philosophy':
         return 'about';
       case 'contact':
+      case 'start-your-project':
       case 'start-a-project':
+      case 'enquiry':
       case 'project':
-      case 'build':
         return 'contact';
+      case 'legal':
+      case 'privacy':
+      case 'terms':
+        return 'legal';
+      case 'technology':
+      case 'stack':
+        return 'technology';
       case 'home':
       default:
         return 'home';
@@ -94,7 +92,14 @@ export function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const navigateTo = (view: PageView) => {
+  const navigateTo = (view: PageView, extra?: { service?: string; package?: string }) => {
+    if (extra?.service) {
+      setSelectedService(extra.service);
+    }
+    if (extra?.package) {
+      setSelectedPackage(extra.package);
+    }
+
     setCurrentView(view);
     setMobileMenuOpen(false);
     trackEvent('page_navigation', { from: currentView, to: view });
@@ -111,31 +116,32 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080C14] text-slate-100 font-sans selection:bg-[#12D9F5] selection:text-[#080C14] flex flex-col justify-between">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#252525] font-sans selection:bg-[#D26938]/15 selection:text-[#171717] flex flex-col justify-between">
       
       {/* Global Header & Navigation */}
       <header className={`sticky top-0 z-50 transition-all duration-200 ${
         isScrolled 
-          ? 'bg-[#080C14]/90 backdrop-blur-md border-b border-white/8 shadow-sm' 
-          : 'bg-[#080C14]/60 backdrop-blur-sm border-b border-transparent'
+          ? 'bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#DFDFDA] shadow-xs' 
+          : 'bg-[#FAF9F6]/80 backdrop-blur-xs border-b border-[#DFDFDA]/60'
       }`}>
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-8">
           
-          {/* Brand Logo & Wordmark */}
+          {/* Brand Lockup Wordmark */}
           <button
             onClick={() => navigateTo('home')}
-            className="flex items-center group text-left shrink-0 hover:opacity-95 transition-opacity"
+            className="flex items-center text-left shrink-0 hover:opacity-85 transition-opacity"
+            aria-label="ALGorith Technologies Home"
           >
             <AlgorithBrandLockup
               showIcon={true}
               showSlogan={true}
               wordmarkClassName="text-xl sm:text-2xl font-bold"
-              sloganClassName="text-[8px] sm:text-[9px] tracking-[0.22em] text-[#7A8B9E] group-hover:text-slate-300 transition-colors"
-              techBadgeClassName="text-[9px] px-1.5 py-0.5 rounded bg-[#0A1A2E] text-[#12D9F5]"
+              sloganClassName="text-[8px] sm:text-[9px] tracking-[0.2em] text-[#6B6B6B]"
+              techBadgeClassName="text-[9px] px-1.5 py-0.5 rounded bg-[#F0EFEB] text-[#D26938] border border-[#DFDFDA]"
             />
           </button>
 
-          {/* Desktop Navigation Links */}
+          {/* Exactly 5 Main Nav Items */}
           <nav className="hidden md:flex items-center gap-1">
             {MAIN_NAV_ITEMS.map((item) => {
               const isActive = currentView === item.id;
@@ -143,17 +149,17 @@ export function App() {
                 <button
                   key={item.id}
                   onClick={() => navigateTo(item.id)}
-                  className={`px-3 py-1.5 rounded-md text-xs font-mono font-medium transition-all relative flex items-center gap-1.5 ${
+                  className={`px-3.5 py-1.5 rounded-md text-xs font-mono font-medium transition-colors relative whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'text-[#12D9F5] bg-white/5 border border-white/10'
-                      : 'text-slate-400 hover:text-white hover:bg-white/4 border border-transparent'
+                      ? 'text-[#171717] bg-[#F0EFEB] font-semibold'
+                      : 'text-[#6B6B6B] hover:text-[#171717] hover:bg-[#F0EFEB]/60'
                   }`}
                 >
                   <span>{item.label}</span>
                   {isActive && (
                     <motion.div
                       layoutId="nav-indicator"
-                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#12D9F5] rounded-full"
+                      className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#D26938] rounded-full"
                     />
                   )}
                 </button>
@@ -161,20 +167,23 @@ export function App() {
             })}
           </nav>
 
-          {/* Right Action: Start a Project CTA & Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          {/* Header Action Elements: Light/Dark Animated Toggle + "Start Your Project" */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            {/* One button light/dark toggle with animation */}
+            <ThemeToggle />
+
             <button
               onClick={() => navigateTo('contact')}
-              className="btn-shimmer hidden sm:inline-flex items-center gap-1.5 font-medium text-xs px-4 py-2 rounded-lg bg-[#1557E8] hover:bg-[#168CFF] text-white shadow-sm transition-all"
+              className="hidden sm:inline-flex items-center gap-1.5 font-medium text-xs px-4 py-2 rounded-md bg-[#171717] hover:bg-[#292929] text-white transition-colors shadow-xs whitespace-nowrap group"
             >
-              <span>Start a Project</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <span>Start Your Project</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#D26938] group-hover:translate-x-0.5 transition-transform" />
             </button>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg bg-white/5 text-slate-300 hover:text-white border border-white/10 transition-colors"
+              className="md:hidden p-2 rounded-md bg-[#F0EFEB] text-[#252525] hover:bg-[#DFDFDA] border border-[#DFDFDA] transition-colors"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -191,36 +200,44 @@ export function App() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="md:hidden bg-[#0A101D] border-b border-white/10 px-4 py-6 space-y-2 overflow-hidden"
+              className="md:hidden bg-[#FAF9F6] border-b border-[#DFDFDA] px-4 py-6 space-y-3 overflow-hidden"
             >
-              <div className="text-[10px] font-mono text-slate-500 uppercase px-3 mb-2">
-                Navigation
+              <div className="text-[10px] font-mono text-[#6B6B6B] uppercase px-3 font-semibold">
+                Main Navigation
               </div>
 
-              {MAIN_NAV_ITEMS.map((item) => {
-                const isActive = currentView === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => navigateTo(item.id)}
-                    className={`w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-mono flex items-center justify-between ${
-                      isActive
-                        ? 'bg-[#1557E8] text-white font-medium'
-                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
+              <div className="space-y-1">
+                {MAIN_NAV_ITEMS.map((item) => {
+                  const isActive = currentView === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => navigateTo(item.id)}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-md text-xs font-mono flex items-center justify-between ${
+                        isActive
+                          ? 'bg-[#171717] text-white font-medium'
+                          : 'text-[#252525] hover:bg-[#F0EFEB]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-              <div className="pt-4 border-t border-white/10">
+              {/* Mobile Drawer Theme Row */}
+              <div className="pt-3 border-t border-[#DFDFDA] flex items-center justify-between px-2">
+                <span className="text-xs font-mono text-[#6B6B6B]">Appearance</span>
+                <ThemeToggle showLabel={true} />
+              </div>
+
+              <div className="pt-2">
                 <button
                   onClick={() => navigateTo('contact')}
-                  className="w-full btn-shimmer inline-flex items-center justify-center gap-2 bg-[#1557E8] text-white text-xs font-medium py-2.5 rounded-lg shadow-sm"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#171717] hover:bg-[#292929] text-white text-xs font-medium py-2.5 rounded-md shadow-xs transition-colors"
                 >
-                  <span>Start a Project</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Start Your Project</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#D26938]" />
                 </button>
               </div>
             </motion.div>
@@ -228,22 +245,29 @@ export function App() {
         </AnimatePresence>
       </header>
 
-      {/* Main View Switcher */}
+      {/* Main View Switcher — 6 Pages */}
       <main className="flex-1">
         {currentView === 'home' && <HomeLandingView onNavigate={navigateTo} />}
-        {currentView === 'products' && <ProductsView onNavigate={navigateTo} />}
-        {currentView === 'solutions' && <SolutionsView onNavigate={navigateTo} />}
-        {currentView === 'technology' && <TechnologyView onNavigate={navigateTo} />}
+        {(currentView === 'services' || currentView === 'solutions') && <ServicesView onNavigate={navigateTo} />}
+        {(currentView === 'packages' || currentView === 'products') && <PackagesView onNavigate={navigateTo} />}
         {currentView === 'about' && <AboutView onNavigate={navigateTo} />}
-        {currentView === 'contact' && <ContactView onNavigate={navigateTo} />}
+        {currentView === 'contact' && (
+          <ContactView
+            onNavigate={navigateTo}
+            initialServiceCategory={selectedService}
+            initialPackage={selectedPackage}
+          />
+        )}
+        {currentView === 'legal' && <LegalView onNavigate={navigateTo} />}
+        {currentView === 'technology' && <TechnologyView onNavigate={navigateTo} />}
       </main>
 
       {/* Global Footer */}
-      <footer className="bg-[#05080F] border-t border-white/8 pt-16 pb-12">
+      <footer className="bg-[#171717] text-white border-t border-[#292929] pt-16 pb-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/10">
             
-            {/* Column 1: Brand & Slogan */}
+            {/* Column 1: Brand Wordmark & Company Description */}
             <div className="lg:col-span-2 space-y-4">
               <button
                 onClick={() => navigateTo('home')}
@@ -253,104 +277,129 @@ export function App() {
                   showIcon={true}
                   showSlogan={true}
                   wordmarkClassName="text-2xl font-bold"
-                  sloganClassName="text-[9px] tracking-[0.2em] text-[#7A8B9E] group-hover:text-slate-300 transition-colors"
+                  sloganClassName="text-[9px] tracking-[0.2em] text-neutral-400 group-hover:text-white transition-colors"
                   techBadgeClassName="text-[10px] px-2 py-0.5"
+                  dark={true}
                 />
               </button>
 
-              <p className="text-slate-400 text-xs sm:text-sm max-w-sm leading-relaxed">
-                Technology that thinks, builds, automates and scales. We engineer AI systems, bespoke software, data pipelines, and intelligent workflows.
+              <p className="text-neutral-400 text-xs sm:text-sm max-w-sm leading-relaxed">
+                We design and develop websites, connect digital systems, and implement intelligent solutions that help businesses work better.
               </p>
 
-              <div className="pt-2 text-xs font-mono text-slate-400 space-y-1">
-                <div>Email: <a href={`mailto:${COMPANY.email}`} className="text-slate-300 hover:text-[#12D9F5]">{COMPANY.email}</a></div>
-                <div>Phone: <a href={`tel:${COMPANY.phoneRaw}`} className="text-slate-300 hover:text-[#12D9F5]">{COMPANY.phone}</a></div>
-                <div>Web: <a href={`https://${COMPANY.domain}`} className="text-slate-300 hover:text-[#12D9F5]">{COMPANY.domain}</a></div>
+              <div className="pt-2 text-xs font-mono text-neutral-400 space-y-1">
+                <div>Email: <a href={`mailto:${COMPANY.email}`} className="text-neutral-300 hover:text-[#D26938] transition-colors">{COMPANY.email}</a></div>
+                <div>Phone: <a href={`tel:${COMPANY.phoneRaw}`} className="text-neutral-300 hover:text-[#D26938] transition-colors">{COMPANY.phone}</a></div>
+                <div>Website: <a href={`https://${COMPANY.domain}`} className="text-neutral-300 hover:text-[#D26938] transition-colors">{COMPANY.domain}</a></div>
               </div>
             </div>
 
-            {/* Column 2: Products */}
+            {/* Column 2: 5 Service Categories */}
             <div className="space-y-3">
               <div className="text-xs font-mono font-bold text-white uppercase tracking-wider">
-                Products
+                Services
               </div>
-              <ul className="space-y-2 text-xs font-mono text-slate-400">
+              <ul className="space-y-2 text-xs font-mono text-neutral-400">
                 <li>
-                  <button onClick={() => navigateTo('products')} className="hover:text-[#12D9F5] transition-colors">
-                    ALGorith AI
+                  <button onClick={() => navigateTo('services')} className="hover:text-[#D26938] transition-colors text-left">
+                    Website Development
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => navigateTo('products')} className="hover:text-[#12D9F5] transition-colors">
-                    ALGorith CRM
+                  <button onClick={() => navigateTo('services')} className="hover:text-[#D26938] transition-colors text-left">
+                    Digital Infrastructure
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => navigateTo('products')} className="hover:text-[#12D9F5] transition-colors">
-                    ALGorith ERP
+                  <button onClick={() => navigateTo('services')} className="hover:text-[#D26938] transition-colors text-left">
+                    Software &amp; Integrations
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => navigateTo('products')} className="hover:text-[#12D9F5] transition-colors">
-                    ALGorith Analytics
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Column 3: Solutions */}
-            <div className="space-y-3">
-              <div className="text-xs font-mono font-bold text-white uppercase tracking-wider">
-                Solutions
-              </div>
-              <ul className="space-y-2 text-xs font-mono text-slate-400">
-                <li>
-                  <button onClick={() => navigateTo('solutions')} className="hover:text-[#12D9F5] transition-colors">
+                  <button onClick={() => navigateTo('services')} className="hover:text-[#D26938] transition-colors text-left">
                     AI &amp; Automation
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => navigateTo('solutions')} className="hover:text-[#12D9F5] transition-colors">
-                    Software &amp; Business Systems
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => navigateTo('solutions')} className="hover:text-[#12D9F5] transition-colors">
-                    Data &amp; Analytics
-                  </button>
-                </li>
-                <li>
-                  <button onClick={() => navigateTo('solutions')} className="hover:text-[#12D9F5] transition-colors">
-                    Digital Transformation
+                  <button onClick={() => navigateTo('services')} className="hover:text-[#D26938] transition-colors text-left">
+                    Business Systems
                   </button>
                 </li>
               </ul>
             </div>
 
-            {/* Column 4: Architecture & Company */}
+            {/* Column 3: Service Packages */}
             <div className="space-y-3">
               <div className="text-xs font-mono font-bold text-white uppercase tracking-wider">
-                Company &amp; Stack
+                Packages
               </div>
-              <ul className="space-y-2 text-xs font-mono text-slate-400">
+              <ul className="space-y-2 text-xs font-mono text-neutral-400">
                 <li>
-                  <button onClick={() => navigateTo('technology')} className="hover:text-[#12D9F5] transition-colors">
-                    Technology Stack
+                  <button onClick={() => navigateTo('packages')} className="hover:text-[#D26938] transition-colors text-left">
+                    Web Starter (₹4,999)
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => navigateTo('about')} className="hover:text-[#12D9F5] transition-colors">
+                  <button onClick={() => navigateTo('packages')} className="hover:text-[#D26938] transition-colors text-left">
+                    Business Website (₹12,999)
+                  </button>
+                </li>
+                <li>
+                  <button onClick={() => navigateTo('packages')} className="hover:text-[#D26938] transition-colors text-left">
+                    Business Automation (₹19,999+)
+                  </button>
+                </li>
+                <li>
+                  <button onClick={() => navigateTo('packages')} className="hover:text-[#D26938] transition-colors text-left">
+                    AI &amp; Advanced Solutions
+                  </button>
+                </li>
+                <li>
+                  <button onClick={() => navigateTo('packages')} className="hover:text-[#D26938] transition-colors text-left">
+                    Infrastructure Care (₹999/mo)
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* Column 4: Primary Navigation & Legal */}
+            <div className="space-y-3">
+              <div className="text-xs font-mono font-bold text-white uppercase tracking-wider">
+                Company &amp; Legal
+              </div>
+              <ul className="space-y-2 text-xs font-mono text-neutral-400">
+                <li>
+                  <button onClick={() => navigateTo('home')} className="hover:text-[#D26938] transition-colors">
+                    Home
+                  </button>
+                </li>
+                <li>
+                  <button onClick={() => navigateTo('services')} className="hover:text-[#D26938] transition-colors">
+                    Services
+                  </button>
+                </li>
+                <li>
+                  <button onClick={() => navigateTo('packages')} className="hover:text-[#D26938] transition-colors">
+                    Packages
+                  </button>
+                </li>
+                <li>
+                  <button onClick={() => navigateTo('about')} className="hover:text-[#D26938] transition-colors">
                     About ALGorith
                   </button>
                 </li>
                 <li>
-                  <button onClick={() => navigateTo('about')} className="hover:text-[#12D9F5] transition-colors">
-                    Vision &amp; 4 Pillars
+                  <button onClick={() => navigateTo('contact')} className="hover:text-[#D26938] transition-colors">
+                    Contact Us
                   </button>
                 </li>
-                <li>
-                  <button onClick={() => navigateTo('contact')} className="hover:text-[#12D9F5] transition-colors text-[#12D9F5] font-semibold">
-                    Start a Project &rarr;
+                <li className="pt-2 border-t border-white/10">
+                  <button
+                    onClick={() => navigateTo('legal')}
+                    className="hover:text-[#D26938] transition-colors text-neutral-300 font-semibold flex items-center gap-1.5"
+                  >
+                    <Lock className="w-3.5 h-3.5 text-[#D26938]" />
+                    <span>Legal &amp; Privacy</span>
                   </button>
                 </li>
               </ul>
@@ -359,21 +408,23 @@ export function App() {
           </div>
 
           {/* Footer Bottom Bar */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-400">
             <div>
-              &copy; {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.
+              &copy; {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved. &bull; www.algorith.in
             </div>
 
             <div className="flex items-center gap-6">
-              <span className="flex items-center gap-1.5 text-slate-400">
-                <span className="w-2 h-2 rounded-full bg-[#19DDB5] animate-pulse"></span>
-                Systems Operational &bull; Deterministic AI
-              </span>
+              <button
+                onClick={() => navigateTo('legal')}
+                className="hover:text-[#D26938] transition-colors"
+              >
+                Privacy Policy &amp; Terms
+              </button>
               <button
                 onClick={() => {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="hover:text-[#12D9F5] transition-colors"
+                className="hover:text-[#D26938] transition-colors"
               >
                 Back to Top ↑
               </button>

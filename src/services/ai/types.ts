@@ -20,7 +20,7 @@ export interface ChatMessage {
   suggestedFollowUps?: string[];
   actionLink?: {
     label: string;
-    view: 'products' | 'solutions' | 'technology' | 'about' | 'contact';
+    view: 'products' | 'solutions' | 'technology' | 'about' | 'contact' | 'services' | 'packages' | 'home';
   };
 }
 
@@ -40,7 +40,7 @@ export interface AIResponse {
   suggestedFollowUps: string[];
   actionLink?: {
     label: string;
-    view: 'products' | 'solutions' | 'technology' | 'about' | 'contact';
+    view: 'products' | 'solutions' | 'technology' | 'about' | 'contact' | 'services' | 'packages' | 'home';
   };
   requestId: string;
   latencyMs?: number;

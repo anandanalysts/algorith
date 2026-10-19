@@ -70,34 +70,34 @@ export const SOLUTIONS_DATA: SolutionGroup[] = [
     }
   },
   {
-    id: 'software-business-systems',
-    title: 'Software & Business Systems',
-    categoryTag: 'Engineering & Platforms',
+    id: 'software-integrations',
+    title: 'Software Integrations',
+    categoryTag: 'Engineering & Interoperability',
     iconName: 'Code2',
-    headline: 'Custom cloud applications, enterprise SaaS, CRM, and ERP engineered for durability.',
-    problem: 'Off-the-shelf software is bloated, inflexible, expensive, and fails to match unique business logic, forcing companies to bend their operations to fit the tool.',
-    solution: 'We architect bespoke web platforms, high-throughput microservices, robust internal tools, and modular CRM/ERP backends that scale without technical debt.',
-    businessImpact: 'Complete ownership of your digital IP, lightning-fast interfaces, and software tailored 100% to your proprietary workflows.',
+    headline: 'Custom cloud applications, API gateways, and seamless software integrations.',
+    problem: 'Off-the-shelf software tools create disconnected data silos, require manual double-entry, and fail to communicate with each other effectively.',
+    solution: 'We architect bespoke web platforms, robust API gateways, webhook orchestrators, and bidirectional software integrations that unite your technology stack.',
+    businessImpact: 'Unified data flow across tools, zero manual cross-posting, and custom software tailored 100% to your proprietary workflows.',
     capabilities: [
       {
-        title: 'Enterprise Web Applications & SaaS',
-        description: 'End-to-end fullstack platforms with React, TypeScript, Node/Go backends, rock-solid security, and resilient distributed databases.',
-        techTags: ['React / Next.js', 'TypeScript', 'Go / Node.js', 'PostgreSQL / Redis']
+        title: 'Bespoke Web Platforms & Custom Software',
+        description: 'End-to-end fullstack platforms with React, TypeScript, and resilient backends engineered for speed, reliability, and security.',
+        techTags: ['React / Vite', 'TypeScript', 'Node.js / Python', 'PostgreSQL / Redis']
       },
       {
-        title: 'Custom CRM & ERP Engines',
-        description: 'Tailored customer relationship and enterprise resource planning systems designed specifically around your sales cycles and supply chain logic.',
-        techTags: ['Custom Data Models', 'RBAC Security', 'Audit Trails', 'REST / GraphQL']
+        title: 'API Gateways & Software Connectors',
+        description: 'Custom connectors bridging CRM, ERP, payment gateways, and third-party SaaS tools with transactional integrity.',
+        techTags: ['REST / GraphQL', 'Webhook Engines', 'Secure Auth', 'Rate Limiting']
       },
       {
-        title: 'Internal Tools & Operations Portals',
-        description: 'Intuitive back-office administration portals, operations dashboards, and multi-tenant management consoles.',
+        title: 'Operations Dashboards & Client Portals',
+        description: 'Intuitive administration portals, operations dashboards, and multi-tenant management consoles.',
         techTags: ['Role Hierarchy', 'High-Density Tables', 'Real-Time Sync', 'Fast Search']
       },
       {
-        title: 'Scalable Microservices & APIs',
-        description: 'High-availability RESTful and gRPC API ecosystems designed for high concurrency, zero downtime deployments, and seamless third-party consumption.',
-        techTags: ['gRPC / REST', 'Docker / Kubernetes', 'API Gateways', 'Rate Limiting']
+        title: 'Resilient Event Streaming & Queues',
+        description: 'Asynchronous event streaming and message queues designed for high concurrency, zero data loss, and rapid failover.',
+        techTags: ['Message Queues', 'Docker Containers', 'Microservices', 'Zero-Downtime']
       }
     ],
     architectureHighlights: [
@@ -106,13 +106,13 @@ export const SOLUTIONS_DATA: SolutionGroup[] = [
       'Automated CI/CD pipelines with automated unit, integration, and load tests'
     ],
     sampleDeliverables: [
-      'Custom Multi-Tenant B2B SaaS Platform',
-      'Tailored ERP System with Live Multi-Warehouse Inventory',
-      'Executive Client Portal with Granular Permissions'
+      'Unified API Gateway & Software Integration Layer',
+      'Custom Multi-Tenant Operations Portal',
+      'Automated Billing & Inventory Synchronization Engine'
     ],
     caseSnippet: {
       clientType: 'Manufacturing & Distribution Group',
-      outcome: 'Replaced legacy monolith with modular cloud ERP & unified operations portal.',
+      outcome: 'Integrated disparate inventory, procurement, and billing systems into a unified digital pipeline.',
       metric: '3.4x Faster Ops'
     }
   },
@@ -169,13 +169,13 @@ export const SOLUTIONS_DATA: SolutionGroup[] = [
     categoryTag: 'Modernization & Scale',
     iconName: 'Sparkles',
     headline: 'Modernize legacy infrastructure, optimize workflows, and engineer future-ready digital capabilities.',
-    problem: 'Aging legacy systems, brittle on-premise infrastructure, and fragmented tech stacks stifle agility and create severe security risks.',
+    problem: 'Aging legacy systems, brittle on-premise infrastructure, and fragmented technology stacks stifle agility and create severe security risks.',
     solution: 'We guide end-to-end cloud migrations, decouple monolithic architectures, and implement modern digital ecosystems with zero operational downtime.',
     businessImpact: 'Substantial infrastructure cost savings, eliminated security vulnerabilities, and rapid agility for market opportunities.',
     capabilities: [
       {
         title: 'Legacy Monolith Modernization',
-        description: 'Pragmatic refactoring and strangler-fig pattern migration from obsolete tech stacks to modern cloud-native architectures.',
+        description: 'Pragmatic refactoring and strangler-fig pattern migration from obsolete technology stacks to modern cloud-native architectures.',
         techTags: ['Strangler Migration', 'Cloud-Native', 'Zero-Downtime', 'Micro-Frontends']
       },
       {

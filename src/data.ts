@@ -120,7 +120,7 @@ export const SERVICES: ServiceItem[] = [
     id: 'technology-consulting',
     title: 'Technology Consulting',
     icon: 'building',
-    problem: 'Uncertainty around AI adoption, tech stack selection, and automation strategy leads to wasted R&D capital.',
+    problem: 'Uncertainty around AI adoption, technology stack selection, and automation strategy leads to wasted R&D capital.',
     solution: 'Expert advisory on AI adoption, technology strategy, product roadmap development, and workflow automation roadmaps.',
     businessOutcome: 'Clear technology roadmap, optimized R&D spend, and competitive market positioning.'
   }
