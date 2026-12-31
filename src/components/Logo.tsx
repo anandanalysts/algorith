@@ -114,7 +114,7 @@ export function AlgorithBrandLockup({
       {/* Bottom Line: Slogan */}
       {showSlogan && (
         <div className={`font-mono uppercase tracking-[0.2em] font-medium mt-1 leading-none ${dark ? 'text-neutral-400' : 'text-[#6B6B6B]'} ${sloganClassName}`}>
-          THINK &bull; BUILD &bull; AUTOMATE &bull; GROW
+          ARCHITECT &bull; AUTOMATE &bull; INNOVATE
         </div>
       )}
     </div>
@@ -156,7 +156,7 @@ export function AlgorithLogo({
 
         {showSlogan && (
           <div className={`font-mono text-[8.5px] sm:text-[9px] uppercase tracking-[0.18em] font-medium mt-1 leading-none ${dark ? 'text-neutral-400' : 'text-[#6B6B6B]'}`}>
-            THINK &bull; BUILD &bull; AUTOMATE &bull; GROW
+            ARCHITECT &bull; AUTOMATE &bull; INNOVATE
           </div>
         )}
       </div>

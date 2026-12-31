@@ -15,7 +15,7 @@ export class ResponseFactory {
       id: "fallback-company-001",
       mode: "fallback",
       category: "company",
-      message: "ALGorith Technologies focuses on AI, software, data and automation solutions for modern businesses.",
+      message: "ALGorith Technologies designs and develops websites, digital infrastructure, software integrations, AI & automation, and business systems for modern businesses.",
       confidence: "high",
       source: {
         type: "verified_company_data",
@@ -23,12 +23,12 @@ export class ResponseFactory {
       },
       suggestions: [
         {
-          label: "What does ALGorith build?",
-          prompt: "What does ALGorith build?"
+          label: "Explore all 5 services",
+          prompt: "Show me all ALGorith services."
         },
         {
-          label: "Explore products",
-          prompt: "Show me ALGorith products."
+          label: "View packages & pricing",
+          prompt: "Show me ALGorith service packages."
         }
       ],
       actions: [
@@ -57,7 +57,7 @@ export class ResponseFactory {
       id: "fallback-product-001",
       mode: "fallback",
       category: "product",
-      message: "ALGorith's service packages include Web Foundation, Cloud Infrastructure, Software Integrations, Autonomous AI, and Business Automation. Package details can be explored on the Packages page.",
+      message: "ALGorith offers five structured service packages:\n• Web Starter (₹4,999 – ₹9,999)\n• Business Website (₹12,999 – ₹29,999)\n• Business Automation (₹19,999 – ₹59,999+)\n• AI & Advanced Web Solutions (Custom Quotation)\n• Digital Infrastructure Care (₹999 – ₹4,999/mo)",
       confidence: "high",
       source: {
         type: "verified_company_data",
@@ -65,12 +65,12 @@ export class ResponseFactory {
       },
       suggestions: [
         {
-          label: "Web Foundation Package",
-          prompt: "Tell me about the Web Foundation Package."
+          label: "Explore all 5 services",
+          prompt: "Show me all ALGorith services."
         },
         {
-          label: "Show all packages",
-          prompt: "Show me ALGorith service packages."
+          label: "Start a project",
+          prompt: "I want to start a project."
         }
       ],
       actions: [
@@ -170,7 +170,7 @@ export class ResponseFactory {
       id: "fallback-solution-001",
       mode: "fallback",
       category: "solution",
-      message: "ALGorith provides five core services: Website Development, Digital Infrastructure, Software Integrations, AI Solutions, and Business Automation.",
+      message: "ALGorith provides five core service categories:\n• A. Website Development\n• B. Digital Infrastructure\n• C. Software & Integrations\n• D. AI & Automation\n• E. Business Systems (online booking & appointment systems, payment gateway integration, lead forms & CRM integrations, customer portals & workflow systems)",
       confidence: "high",
       source: {
         type: "verified_company_data",
@@ -178,16 +178,12 @@ export class ResponseFactory {
       },
       suggestions: [
         {
-          label: "Website Development",
-          prompt: "Tell me about Website Development."
+          label: "View Packages",
+          prompt: "Show me ALGorith service packages."
         },
         {
-          label: "Software Integrations",
-          prompt: "Tell me about Software Integrations."
-        },
-        {
-          label: "AI & Automation",
-          prompt: "Tell me about AI Solutions and Automation."
+          label: "Start a Project",
+          prompt: "I want to start a project."
         }
       ],
       actions: [
@@ -332,7 +328,7 @@ export class ResponseFactory {
       id: "fallback-provider-001",
       mode: "fallback",
       category: "general",
-      message: "ALGorith AI Agent is temporarily using verified ALGorith knowledge. I can still help you explore the company's products, solutions and technology.",
+      message: "ALGorith AI Agent is temporarily using verified ALGorith knowledge. I can still help you explore our five core services, packages, and technology stack.",
       confidence: "high",
       source: {
         type: "verified_company_data",
@@ -344,24 +340,24 @@ export class ResponseFactory {
       },
       suggestions: [
         {
-          label: "Explore Products",
-          prompt: "Show me ALGorith products."
+          label: "Explore Services",
+          prompt: "Show me all ALGorith services."
         },
         {
-          label: "Explore Solutions",
-          prompt: "Show me ALGorith solutions."
+          label: "Explore Packages",
+          prompt: "Show me ALGorith service packages."
         }
       ],
       actions: [
         {
-          label: "Products",
+          label: "Services",
           type: "navigate",
-          target: "/products"
+          target: "/services"
         },
         {
-          label: "Solutions",
+          label: "Packages",
           type: "navigate",
-          target: "/solutions"
+          target: "/packages"
         }
       ]
     };
@@ -382,9 +378,9 @@ export class ResponseFactory {
       },
       actions: [
         {
-          label: "Explore Products",
+          label: "Explore Packages",
           type: "navigate",
-          target: "/products"
+          target: "/packages"
         },
         {
           label: "Contact ALGorith",
@@ -471,8 +467,8 @@ export class ResponseFactory {
       },
       suggestions: [
         {
-          label: "Explore Products",
-          prompt: "Show me ALGorith products."
+          label: "Explore Services",
+          prompt: "Show me all ALGorith services."
         },
         {
           label: "Start a Project",

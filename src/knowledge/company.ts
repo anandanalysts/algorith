@@ -19,7 +19,7 @@ export const VERIFIED_COMPANY_KNOWLEDGE: VerifiedCompanyInfo = {
   legalName: "ALGorith Technologies",
   tagline: "Build Smarter. Go Digital. Scale Better.",
   positioning: "Website Development • Digital Infrastructure • Software Integrations • AI Solutions • Business Automation",
-  corePhilosophy: ["THINK", "BUILD", "AUTOMATE", "GROW"],
+  corePhilosophy: ["ARCHITECT", "AUTOMATE", "INNOVATE"],
   summary: "ALGorith Technologies is a technology partner specializing in website development, digital infrastructure, software integrations, AI solutions, and business automation. We design and develop websites, connect digital systems, and implement intelligent solutions that help businesses work better.",
   fourPillars: [
     {

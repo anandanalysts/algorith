@@ -2,10 +2,10 @@
   <defs>
     <!-- Hexagon Border Gradient -->
     <linearGradient id="hex-border-grad" x1="12" y1="88" x2="88" y2="12" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stopColor="#00F5D4" />
-      <stop offset="25%" stopColor="#00D2FF" />
-      <stop offset="65%" stopColor="#0066FF" />
-      <stop offset="100%" stopColor="#2563EB" />
+      <stop offset="0%" stop-color="#00F5D4" />
+      <stop offset="25%" stop-color="#00D2FF" />
+      <stop offset="65%" stop-color="#0066FF" />
+      <stop offset="100%" stop-color="#2563EB" />
     </linearGradient>
 
     <!-- Outer Hex Glow -->
@@ -16,47 +16,47 @@
 
     <!-- 3D Blue Sphere Gradient (Center Node) -->
     <radialGradient id="node-blue-center" cx="44%" cy="40%" r="60%">
-      <stop offset="0%" stopColor="#70E4FF" />
-      <stop offset="30%" stopColor="#00A2FF" />
-      <stop offset="75%" stopColor="#0052D4" />
-      <stop offset="100%" stopColor="#002D80" />
+      <stop offset="0%" stop-color="#70E4FF" />
+      <stop offset="30%" stop-color="#00A2FF" />
+      <stop offset="75%" stop-color="#0052D4" />
+      <stop offset="100%" stop-color="#002D80" />
     </radialGradient>
 
     <!-- 3D Blue Floating Spheres -->
     <radialGradient id="node-blue-small" cx="40%" cy="38%" r="60%">
-      <stop offset="0%" stopColor="#8AE9FF" />
-      <stop offset="35%" stopColor="#00A2FF" />
-      <stop offset="80%" stopColor="#0057E7" />
-      <stop offset="100%" stopColor="#00318A" />
+      <stop offset="0%" stop-color="#8AE9FF" />
+      <stop offset="35%" stop-color="#00A2FF" />
+      <stop offset="80%" stop-color="#0057E7" />
+      <stop offset="100%" stop-color="#00318A" />
     </radialGradient>
 
     <!-- 3D Emerald-Mint Sphere Gradient (Bottom Left) -->
     <radialGradient id="node-emerald" cx="42%" cy="38%" r="62%">
-      <stop offset="0%" stopColor="#80FFDB" />
-      <stop offset="28%" stopColor="#2CE8B5" />
-      <stop offset="68%" stopColor="#00B884" />
-      <stop offset="100%" stopColor="#006648" />
+      <stop offset="0%" stop-color="#80FFDB" />
+      <stop offset="28%" stop-color="#2CE8B5" />
+      <stop offset="68%" stop-color="#00B884" />
+      <stop offset="100%" stop-color="#006648" />
     </radialGradient>
 
     <!-- Upper Slanted Capsule Gradient -->
     <linearGradient id="capsule-upper-grad" x1="26" y1="46" x2="55" y2="24" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stopColor="#00A8FF" />
-      <stop offset="45%" stopColor="#00D8FF" />
-      <stop offset="100%" stopColor="#0066FF" />
+      <stop offset="0%" stop-color="#00A8FF" />
+      <stop offset="45%" stop-color="#00D8FF" />
+      <stop offset="100%" stop-color="#0066FF" />
     </linearGradient>
 
     <!-- Lower Slanted Capsule Gradient -->
     <linearGradient id="capsule-lower-grad" x1="52" y1="68" x2="74" y2="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stopColor="#0080FF" />
-      <stop offset="45%" stopColor="#00C4FF" />
-      <stop offset="100%" stopColor="#0052D4" />
+      <stop offset="0%" stop-color="#0080FF" />
+      <stop offset="45%" stop-color="#00C4FF" />
+      <stop offset="100%" stop-color="#0052D4" />
     </linearGradient>
 
     <!-- Subtle Hex Inner Shadow / Background Gradient -->
     <radialGradient id="hex-bg-grad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stopColor="#0A111F" />
-      <stop offset="75%" stopColor="#060B14" />
-      <stop offset="100%" stopColor="#03060B" />
+      <stop offset="0%" stop-color="#0A111F" />
+      <stop offset="75%" stop-color="#060B14" />
+      <stop offset="100%" stop-color="#03060B" />
     </radialGradient>
   </defs>
 

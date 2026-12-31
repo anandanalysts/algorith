@@ -20,7 +20,7 @@ export const VERIFIED_COMPANY_DATA: CompanyKnowledge[] = [
     id: "company-philosophy",
     topic: "philosophy",
     title: "Core Framework",
-    content: "ALGorith's philosophy is THINK. BUILD. AUTOMATE. GROW. We believe technology should solve real problems, eliminate operational drag, and scale businesses without technical debt.",
+    content: "ALGorith's philosophy is ARCHITECT. AUTOMATE. INNOVATE. We believe technology should solve real problems, eliminate operational drag, and scale businesses without technical debt.",
     verified: true,
     lastReviewed: "2026-09-30"
   },

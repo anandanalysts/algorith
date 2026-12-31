@@ -23,21 +23,19 @@ export class FallbackProvider implements AIProvider {
       return ResponseFactory.createCompanyResponse(request.requestId);
     }
 
-    // 2. SPECIFIC PRODUCT CHECKS
-    if (query.includes('algorith ai') || query.includes('ai product') || query.includes('ai agents')) {
-      return ResponseFactory.createSpecificProductResponse('algorith-ai', request.requestId);
-    }
-
-    if (query.includes('crm')) {
-      return ResponseFactory.createSpecificProductResponse('algorith-crm', request.requestId);
-    }
-
-    if (query.includes('erp')) {
-      return ResponseFactory.createSpecificProductResponse('algorith-erp', request.requestId);
-    }
-
-    if (query.includes('analytics') || query.includes('dashboard') || query.includes('telemetry')) {
-      return ResponseFactory.createSpecificProductResponse('algorith-analytics', request.requestId);
+    // 2. PACKAGES & PRICING CHECKS
+    if (
+      query.includes('package') ||
+      query.includes('packages') ||
+      query.includes('price') ||
+      query.includes('pricing') ||
+      query.includes('cost') ||
+      query.includes('starter') ||
+      query.includes('infrastructure care') ||
+      query.includes('plan') ||
+      query.includes('plans')
+    ) {
+      return ResponseFactory.createProductOverviewResponse(request.requestId);
     }
 
     // 3. PRODUCT GENERAL OVERVIEW
@@ -50,14 +48,35 @@ export class FallbackProvider implements AIProvider {
       return ResponseFactory.createProductOverviewResponse(request.requestId);
     }
 
-    // 4. SOLUTION CATEGORY
+    // 4. BUSINESS SYSTEMS, SERVICES & AUTOMATION CATEGORY
     if (
+      query.includes('service') ||
+      query.includes('services') ||
+      query.includes('business system') ||
+      query.includes('booking') ||
+      query.includes('appointment') ||
+      query.includes('payment') ||
+      query.includes('razorpay') ||
+      query.includes('stripe') ||
+      query.includes('portal') ||
+      query.includes('crm') ||
+      query.includes('lead form') ||
+      query.includes('website') ||
+      query.includes('web development') ||
+      query.includes('hosting') ||
+      query.includes('domain') ||
+      query.includes('ssl') ||
+      query.includes('dns') ||
+      query.includes('api') ||
+      query.includes('mcp') ||
+      query.includes('chatbot') ||
       query.includes('automate') ||
       query.includes('automation') ||
       query.includes('solution') ||
       query.includes('solutions') ||
       query.includes('workflow') ||
-      query.includes('transformation')
+      query.includes('transformation') ||
+      query.includes('ai ')
     ) {
       return ResponseFactory.createSolutionResponse(request.requestId);
     }
@@ -66,6 +85,7 @@ export class FallbackProvider implements AIProvider {
     if (
       query.includes('tech') ||
       query.includes('technology') ||
+      query.includes('technologies') ||
       query.includes('architecture') ||
       query.includes('stack') ||
       query.includes('layer') ||
@@ -82,7 +102,6 @@ export class FallbackProvider implements AIProvider {
       query.includes('start project') ||
       query.includes('hire') ||
       query.includes('quote') ||
-      query.includes('pricing') ||
       query.includes('talk to') ||
       query.includes('work with')
     ) {

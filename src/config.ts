@@ -23,7 +23,7 @@ export const COMPANY: CompanyConfig = {
   name: "ALGorith Technologies",
   legalName: "ALGorith Technologies",
   slogan: "Build Smarter. Go Digital. Scale Better.",
-  philosophy: "THINK. BUILD. AUTOMATE. GROW.",
+  philosophy: "ARCHITECT. AUTOMATE. INNOVATE.",
   positioning: "We design and develop websites, connect digital systems, and implement intelligent solutions that help businesses work better.",
   core: "Website Development • Digital Infrastructure • Software Integrations • AI Solutions • Business Automation",
   domain: "www.algorith.in",

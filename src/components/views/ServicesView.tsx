@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   Globe,
   Server,
@@ -19,6 +19,7 @@ import { PageView } from '../../types/navigation';
 
 interface ServicesViewProps {
   onNavigate: (view: PageView, extra?: { service?: string }) => void;
+  initialServiceId?: string;
 }
 
 export interface ServiceCategory {
@@ -271,7 +272,22 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   }
 ];
 
-export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigate }) => {
+export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigate, initialServiceId }) => {
+  const scrollToCategory = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  useEffect(() => {
+    if (!initialServiceId) return;
+    const timer = window.setTimeout(() => {
+      scrollToCategory(initialServiceId);
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [initialServiceId]);
+
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#252525]">
       
@@ -294,14 +310,15 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigate }) => {
           {/* Quick Category Anchors */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto">
             {SERVICE_CATEGORIES.map((cat) => (
-              <a
+              <button
                 key={cat.id}
-                href={`#${cat.id}`}
-                className="text-xs font-mono px-3.5 py-1.5 rounded-md bg-white border border-[#DFDFDA] hover:border-[#171717] text-[#171717] hover:text-[#D26938] transition-all shadow-2xs"
+                type="button"
+                onClick={() => scrollToCategory(cat.id)}
+                className="text-xs font-mono px-3.5 py-1.5 rounded-md bg-white border border-[#DFDFDA] hover:border-[#171717] text-[#171717] hover:text-[#D26938] transition-all shadow-2xs cursor-pointer"
               >
                 <span className="text-[#D26938] font-bold mr-1.5">{cat.letter}.</span>
                 {cat.title}
-              </a>
+              </button>
             ))}
           </div>
         </div>

@@ -46,6 +46,11 @@ export function App() {
       case 'solutions':
       case 'consulting':
       case 'offerings':
+      case 'website-development':
+      case 'digital-infrastructure':
+      case 'software-integrations':
+      case 'ai-automation':
+      case 'business-systems':
         return 'services';
       case 'packages':
       case 'products':
@@ -74,18 +79,41 @@ export function App() {
     }
   };
 
-  const [currentView, setCurrentView] = useState<PageView>(() => {
-    if (typeof window !== 'undefined') {
-      return parseHashToView(window.location.hash);
-    }
-    return 'home';
-  });
+  const [currentView, setCurrentView] = useState<PageView>('home');
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      if (window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      } else {
+        window.location.hash = '';
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  useEffect(() => {
+    const SERVICE_ANCHORS = [
+      'website-development',
+      'digital-infrastructure',
+      'software-integrations',
+      'ai-automation',
+      'business-systems'
+    ];
+
     const handleHashChange = () => {
+      const cleanHash = window.location.hash.replace(/^#\/?/, '').toLowerCase().split('?')[0];
       const targetView = parseHashToView(window.location.hash);
       setCurrentView(targetView);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (SERVICE_ANCHORS.includes(cleanHash)) {
+        setSelectedService(cleanHash);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     };
 
     window.addEventListener('hashchange', handleHashChange);
@@ -95,9 +123,13 @@ export function App() {
   const navigateTo = (view: PageView, extra?: { service?: string; package?: string }) => {
     if (extra?.service) {
       setSelectedService(extra.service);
+    } else if (view !== 'services') {
+      setSelectedService(undefined);
     }
     if (extra?.package) {
       setSelectedPackage(extra.package);
+    } else if (view !== 'contact') {
+      setSelectedPackage(undefined);
     }
 
     setCurrentView(view);
@@ -112,7 +144,10 @@ export function App() {
     } else {
       window.location.hash = `#${view}`;
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (!extra?.service) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -248,7 +283,9 @@ export function App() {
       {/* Main View Switcher — 6 Pages */}
       <main className="flex-1">
         {currentView === 'home' && <HomeLandingView onNavigate={navigateTo} />}
-        {(currentView === 'services' || currentView === 'solutions') && <ServicesView onNavigate={navigateTo} />}
+        {(currentView === 'services' || currentView === 'solutions') && (
+          <ServicesView onNavigate={navigateTo} initialServiceId={selectedService} />
+        )}
         {(currentView === 'packages' || currentView === 'products') && <PackagesView onNavigate={navigateTo} />}
         {currentView === 'about' && <AboutView onNavigate={navigateTo} />}
         {currentView === 'contact' && (

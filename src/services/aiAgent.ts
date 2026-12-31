@@ -30,10 +30,10 @@ export const V2_CONTEXTUAL_PROMPT_CARDS: PromptCategoryCard[] = [
 ];
 
 export const V2_SUGGESTED_PROMPTS: string[] = [
+  'Explore all 5 services',
+  'Business Systems & bookings',
+  'View packages & pricing',
   'Automate my business',
-  'Build a CRM',
-  'Use AI in my company',
-  'Analyze my data',
   'What does ALGorith Technologies build?'
 ];
 

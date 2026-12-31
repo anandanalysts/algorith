@@ -49,9 +49,10 @@ export const AIAgentChat: React.FC<AIAgentChatProps> = ({ onNavigate, compact = 
   const [processingPhase, setProcessingPhase] = useState<'validating' | 'retrieving' | 'synthesizing'>('validating');
   const [elapsedMs, setElapsedMs] = useState(0);
 
-  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const messagesContainerRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const timerRef = useRef<number | null>(null);
+  const hasInteractedRef = useRef(false);
 
   // Monitor network connectivity
   useEffect(() => {
@@ -102,16 +103,21 @@ export const AIAgentChat: React.FC<AIAgentChatProps> = ({ onNavigate, compact = 
   }, [isLoading]);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const container = messagesContainerRef.current;
+    if (container) {
+      container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
+    }
   };
 
   useEffect(() => {
+    if (!hasInteractedRef.current) return;
     scrollToBottom();
   }, [messages, isLoading, processingPhase]);
 
   const handleSend = async (textToSend?: string) => {
     const query = textToSend || inputValue;
     if (!query.trim() || isLoading) return;
+    hasInteractedRef.current = true;
 
     const userMsg: ChatMessage = {
       id: `msg-user-${Date.now()}`,
@@ -330,7 +336,10 @@ export const AIAgentChat: React.FC<AIAgentChatProps> = ({ onNavigate, compact = 
       )}
 
       {/* Chat Messages Timeline */}
-      <div className={`p-4 sm:p-6 overflow-y-auto space-y-4 bg-[#FAF9F6]/40 ${compact ? 'h-80' : 'h-[440px] max-h-[60vh]'}`}>
+      <div
+        ref={messagesContainerRef}
+        className={`p-4 sm:p-6 overflow-y-auto space-y-4 bg-[#FAF9F6]/40 ${compact ? 'h-80' : 'h-[440px] max-h-[60vh]'}`}
+      >
         {messages.map((msg) => {
           const isAgent = msg.sender === 'agent';
           const payload = msg.responsePayload;
@@ -499,8 +508,6 @@ export const AIAgentChat: React.FC<AIAgentChatProps> = ({ onNavigate, compact = 
             </div>
           </motion.div>
         )}
-
-        <div ref={messagesEndRef} />
       </div>
 
       {/* Suggested Prompt Chips Bar */}

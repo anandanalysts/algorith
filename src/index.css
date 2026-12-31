@@ -164,8 +164,12 @@ html.dark .bg-\[\#FAF9F6\]\/95 {
 html.dark .bg-\[\#FAF9F6\]\/80 {
   background-color: rgba(14, 14, 13, 0.8) !important;
 }
-html.dark .bg-white {
+html.dark .bg-white,
+html.dark .bg-\[\#FFFFFF\] {
   background-color: #171716 !important;
+}
+html.dark .bg-\[\#FAF9F6\]\/40 {
+  background-color: rgba(14, 14, 13, 0.4) !important;
 }
 html.dark .bg-\[\#F0EFEB\] {
   background-color: #20201E !important;
@@ -185,6 +189,16 @@ html.dark .hover\:bg-\[\#F0EFEB\]\/60:hover {
 html.dark .hover\:bg-\[\#DFDFDA\]:hover {
   background-color: #2F2F2A !important;
 }
+html.dark .hover\:bg-white:hover {
+  background-color: #20201E !important;
+}
+html.dark .hover\:bg-black\/5:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+html.dark .hover\:bg-\[\#171717\]:hover {
+  background-color: #2C2C28 !important;
+  color: #FFFFFF !important;
+}
 
 /* Text mappings */
 html.dark .text-\[\#171717\] {
@@ -199,8 +213,21 @@ html.dark .text-\[\#6B6B6B\] {
 html.dark .hover\:text-\[\#171717\]:hover {
   color: #FFFFFF !important;
 }
+html.dark .text-emerald-700 {
+  color: #34D399 !important;
+}
+html.dark .text-red-600 {
+  color: #F87171 !important;
+}
+html.dark .text-amber-800 {
+  color: #FCD34D !important;
+}
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
 
-/* Border mappings */
+/* Border & ring mappings */
 html.dark .border-\[\#DFDFDA\] {
   border-color: #2B2B27 !important;
 }
@@ -209,6 +236,12 @@ html.dark .border-\[\#DFDFDA\]\/60 {
 }
 html.dark .border-\[\#DFDFDA\]\/80 {
   border-color: rgba(43, 43, 39, 0.8) !important;
+}
+html.dark .border-\[\#171717\] {
+  border-color: #E07A4A !important;
+}
+html.dark .ring-\[\#171717\] {
+  --tw-ring-color: rgba(224, 122, 74, 0.55) !important;
 }
 html.dark .hover\:border-\[\#171717\]:hover {
   border-color: #55554E !important;
@@ -220,16 +253,29 @@ html.dark .hover\:border-\[\#171717\]\/30:hover {
   border-color: rgba(245, 245, 243, 0.2) !important;
 }
 
-/* Dark action buttons */
+/* Dark action buttons, selected labels, dark cards & typing dots */
 html.dark button.bg-\[\#171717\],
-html.dark a.bg-\[\#171717\] {
+html.dark a.bg-\[\#171717\],
+html.dark label.bg-\[\#171717\] {
   background-color: #222220 !important;
   border: 1px solid #363630 !important;
+  color: #F5F5F3 !important;
 }
 html.dark button.bg-\[\#171717\]:hover,
-html.dark a.bg-\[\#171717\]:hover {
+html.dark a.bg-\[\#171717\]:hover,
+html.dark label.bg-\[\#171717\]:hover {
   background-color: #2C2C28 !important;
   border-color: #484840 !important;
+}
+html.dark div.bg-\[\#171717\] {
+  background-color: #1F1F1D !important;
+  border: 1px solid #33332D !important;
+}
+html.dark span.bg-\[\#171717\] {
+  background-color: #E5E5E2 !important;
+}
+html.dark .group:hover .group-hover\:bg-\[\#171717\] {
+  background-color: #2C2C28 !important;
 }
 
 /* Form input elements */
@@ -289,8 +335,14 @@ html[data-theme="dark-blue"] .bg-\[\#FAF9F6\]\/80,
 html.theme-dark-blue .bg-\[\#FAF9F6\]\/80 {
   background-color: rgba(10, 15, 29, 0.8) !important;
 }
+html[data-theme="dark-blue"] .bg-\[\#FAF9F6\]\/40,
+html.theme-dark-blue .bg-\[\#FAF9F6\]\/40 {
+  background-color: rgba(10, 15, 29, 0.4) !important;
+}
 html[data-theme="dark-blue"] .bg-white,
-html.theme-dark-blue .bg-white {
+html[data-theme="dark-blue"] .bg-\[\#FFFFFF\],
+html.theme-dark-blue .bg-white,
+html.theme-dark-blue .bg-\[\#FFFFFF\] {
   background-color: #0F172A !important;
 }
 html[data-theme="dark-blue"] .bg-\[\#F0EFEB\],
@@ -317,6 +369,19 @@ html[data-theme="dark-blue"] .hover\:bg-\[\#DFDFDA\]:hover,
 html.theme-dark-blue .hover\:bg-\[\#DFDFDA\]:hover {
   background-color: #243456 !important;
 }
+html[data-theme="dark-blue"] .hover\:bg-white:hover,
+html.theme-dark-blue .hover\:bg-white:hover {
+  background-color: #162036 !important;
+}
+html[data-theme="dark-blue"] .hover\:bg-black\/5:hover,
+html.theme-dark-blue .hover\:bg-black\/5:hover {
+  background-color: rgba(56, 189, 248, 0.12) !important;
+}
+html[data-theme="dark-blue"] .hover\:bg-\[\#171717\]:hover,
+html.theme-dark-blue .hover\:bg-\[\#171717\]:hover {
+  background-color: #25334D !important;
+  color: #F8FAFC !important;
+}
 
 /* Text mappings for Dark Blue */
 html[data-theme="dark-blue"] .text-\[\#171717\],
@@ -335,8 +400,25 @@ html[data-theme="dark-blue"] .hover\:text-\[\#171717\]:hover,
 html.theme-dark-blue .hover\:text-\[\#171717\]:hover {
   color: #38BDF8 !important;
 }
+html[data-theme="dark-blue"] .text-emerald-700,
+html.theme-dark-blue .text-emerald-700 {
+  color: #34D399 !important;
+}
+html[data-theme="dark-blue"] .text-red-600,
+html.theme-dark-blue .text-red-600 {
+  color: #F87171 !important;
+}
+html[data-theme="dark-blue"] .text-amber-800,
+html.theme-dark-blue .text-amber-800 {
+  color: #FCD34D !important;
+}
+html[data-theme="dark-blue"] .bg-amber-50,
+html.theme-dark-blue .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
 
-/* Border mappings for Dark Blue */
+/* Border & ring mappings for Dark Blue */
 html[data-theme="dark-blue"] .border-\[\#DFDFDA\],
 html.theme-dark-blue .border-\[\#DFDFDA\] {
   border-color: #1E293B !important;
@@ -348,6 +430,14 @@ html.theme-dark-blue .border-\[\#DFDFDA\]\/60 {
 html[data-theme="dark-blue"] .border-\[\#DFDFDA\]\/80,
 html.theme-dark-blue .border-\[\#DFDFDA\]\/80 {
   border-color: rgba(30, 41, 59, 0.8) !important;
+}
+html[data-theme="dark-blue"] .border-\[\#171717\],
+html.theme-dark-blue .border-\[\#171717\] {
+  border-color: #38BDF8 !important;
+}
+html[data-theme="dark-blue"] .ring-\[\#171717\],
+html.theme-dark-blue .ring-\[\#171717\] {
+  --tw-ring-color: rgba(56, 189, 248, 0.55) !important;
 }
 html[data-theme="dark-blue"] .hover\:border-\[\#171717\]:hover,
 html.theme-dark-blue .hover\:border-\[\#171717\]:hover {
@@ -362,21 +452,43 @@ html.theme-dark-blue .hover\:border-\[\#171717\]\/30:hover {
   border-color: rgba(56, 189, 248, 0.3) !important;
 }
 
-/* Dark action buttons in Dark Blue */
+/* Dark action buttons, selected labels, dark cards, footer & typing dots in Dark Blue */
 html[data-theme="dark-blue"] button.bg-\[\#171717\],
 html[data-theme="dark-blue"] a.bg-\[\#171717\],
+html[data-theme="dark-blue"] label.bg-\[\#171717\],
 html.theme-dark-blue button.bg-\[\#171717\],
-html.theme-dark-blue a.bg-\[\#171717\] {
+html.theme-dark-blue a.bg-\[\#171717\],
+html.theme-dark-blue label.bg-\[\#171717\] {
   background-color: #1E293B !important;
   border: 1px solid #334155 !important;
   color: #F8FAFC !important;
 }
 html[data-theme="dark-blue"] button.bg-\[\#171717\]:hover,
 html[data-theme="dark-blue"] a.bg-\[\#171717\]:hover,
+html[data-theme="dark-blue"] label.bg-\[\#171717\]:hover,
 html.theme-dark-blue button.bg-\[\#171717\]:hover,
-html.theme-dark-blue a.bg-\[\#171717\]:hover {
+html.theme-dark-blue a.bg-\[\#171717\]:hover,
+html.theme-dark-blue label.bg-\[\#171717\]:hover {
   background-color: #25334D !important;
   border-color: #38BDF8 !important;
+}
+html[data-theme="dark-blue"] div.bg-\[\#171717\],
+html.theme-dark-blue div.bg-\[\#171717\] {
+  background-color: #162036 !important;
+  border: 1px solid #283A5E !important;
+}
+html[data-theme="dark-blue"] footer.bg-\[\#171717\],
+html.theme-dark-blue footer.bg-\[\#171717\] {
+  background-color: #070C17 !important;
+  border-color: #1E293B !important;
+}
+html[data-theme="dark-blue"] span.bg-\[\#171717\],
+html.theme-dark-blue span.bg-\[\#171717\] {
+  background-color: #38BDF8 !important;
+}
+html[data-theme="dark-blue"] .group:hover .group-hover\:bg-\[\#171717\],
+html.theme-dark-blue .group:hover .group-hover\:bg-\[\#171717\] {
+  background-color: #1E293B !important;
 }
 
 /* Form input elements in Dark Blue */
